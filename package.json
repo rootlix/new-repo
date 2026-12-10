@@ -1,0 +1,12 @@
+{
+  "name": "fieldkit-checkout",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Fieldkit checkout (Fastify + Kysely)",
+  "scripts": {
+    "docker:up": "docker compose up -d",
+    "api:dev": "npm --prefix api run dev",
+    "web:dev": "npm --prefix web run dev",
+    "test": "npm --prefix api test && npm --prefix web test"
+  }
+}

@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: fieldkit-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fieldkit
+      POSTGRES_PASSWORD: fieldkit
+      POSTGRES_DB: fieldkit
+    ports:
+      - "5435:5432"
+    volumes:
+      - fieldkit_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fieldkit -d fieldkit"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  fieldkit_pg:
